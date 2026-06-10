@@ -1,0 +1,28 @@
+{
+  "name": "creador-de-frameworks-agenticos",
+  "display_name": "Creador de Frameworks Agénticos",
+  "version": "0.1.0",
+  "description": "Meta-plugin que diseña y construye frameworks agénticos completos para proyectos Claude: arquitectura de memoria (CLAUDE.md + MEMORY.md de 6 capas), skills personalizadas, subagentes especializados, hooks programáticos y conexiones MCP. Aplica la arquitectura nO/TAOR + Supervisor jerárquico + Claude Dreaming descrita en los manuales internos de Anthropic.",
+  "author": "Sebastian Luque",
+  "license": "MIT",
+  "entrypoint_skill": "framework-architect",
+  "skills": [
+    "skills/framework-architect",
+    "skills/memory-designer",
+    "skills/skill-forger",
+    "skills/agent-designer",
+    "skills/plugin-packager"
+  ],
+  "agents": [
+    "agents/framework-supervisor.md",
+    "agents/memory-architect.md",
+    "agents/skill-writer.md",
+    "agents/agent-prompter.md",
+    "agents/hooks-engineer.md",
+    "agents/mcp-integrator.md",
+    "agents/framework-reviewer.md"
+  ],
+  "templates_root": "templates/",
+  "references_root": "references/",
+  "scripts_root": "scripts/"
+}

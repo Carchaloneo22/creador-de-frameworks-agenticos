@@ -1,0 +1,129 @@
+# <NOMBRE DEL PROYECTO> — Constitución
+
+> Este archivo es la **constitución** del proyecto. Toda sesión de Claude (y todo subagente) lo lee al empezar. Mantén esto corto (máximo 250 líneas) y específico. Lo genérico mata el valor.
+
+---
+
+## 1. Contexto del proyecto
+
+**Qué es:** <1-3 líneas describiendo el proyecto>
+
+**Para qué sirve:** <a quién resuelve qué problema>
+
+**Quién lo usa:** <stakeholders típicos>
+
+**Estado actual:** <prototipo / interno / producción con N usuarios>
+
+---
+
+## 2. Estándares técnicos
+
+**Stack:**
+- Lenguaje principal: <ej. TypeScript 5.x con `strict: true`>
+- Framework: <ej. Next.js 15+ App Router>
+- Base de datos: <ej. Postgres + Drizzle ORM>
+- Tests: <ej. Vitest + Playwright>
+- Estilo: <ej. Tailwind v4 + shadcn/ui>
+
+**Convenciones:**
+- Naming: <ej. kebab-case en archivos, PascalCase en componentes, camelCase en variables>
+- Commits: <ej. Conventional Commits (`feat:`, `fix:`, `refactor:`)>
+- Branches: <ej. `main` protegida, `feat/<slug>`, `fix/<slug>`>
+- Comments: <ej. solo cuando el porqué no es obvio del código>
+
+**Calidad:**
+- Cobertura mínima: <ej. 70% líneas críticas>
+- Lint pasa: <obligatorio antes de merge>
+- Types: <sin `any` salvo justificación en comentario>
+
+---
+
+## 3. Reglas inviolables (máximo 10)
+
+> Cada regla tiene su **porqué** en una línea. Sin porqué, la regla envejece mal.
+
+1. **Nunca commitear directamente a `main`** — el historial protegido es la red de seguridad de todo lo demás.
+2. **Nunca enviar PII (emails, IDs, datos personales) al modelo en logs o prompts** — riesgo legal y de privacidad.
+3. **Siempre validar input server-side con Zod** — client-side es UX, server-side es correctness.
+4. **Nunca hacer deploy a producción sin HITL** — un humano confirma el go/no-go.
+5. **Siempre escribir test antes de tocar lógica con ramificación** — TDD reduce regresiones.
+6. **Nunca borrar archivos en `.claude/sessions/` o `.claude/dreaming/` a mano** — el sistema los gestiona.
+7. **<regla 7>** — <razón>
+8. **<regla 8>** — <razón>
+9. **<regla 9>** — <razón>
+10. **<regla 10>** — <razón>
+
+> Si una regla deja de tener sentido, **promuevela a debate** — no la rompas en silencio.
+
+---
+
+## 4. Estructura del repo
+
+```
+<proyecto>/
+├── src/                       # código de la aplicación
+│   ├── app/                   # routes (si Next.js App Router)
+│   ├── components/            # UI
+│   ├── lib/                   # utilities, db, auth
+│   └── ...
+├── tests/                     # tests
+├── docs/                      # documentación humana
+├── CLAUDE.md                  # ← este archivo
+├── MEMORY.md                  # memoria evolutiva
+└── .claude/                   # framework agéntico
+    ├── agents/
+    ├── skills/
+    ├── hooks/
+    ├── sessions/
+    ├── dreaming/
+    └── data/
+```
+
+> Si vas a crear un directorio fuera de este árbol, **escala primero** — probablemente vale ADR.
+
+---
+
+## 5. Workflows comunes
+
+**Cuando se pide una feature nueva:**
+1. Lee `MEMORY.md` para detectar patrones del usuario.
+2. Discovery: 5-10 líneas de brief antes de codear.
+3. Diseño: route map + data model si aplica.
+4. Vertical slice end-to-end con TDD.
+5. PR + review (humano u subagente `reviewer`).
+
+**Cuando se reporta un bug:**
+1. Reproducir antes de proponer fix.
+2. Test que falle por la razón correcta.
+3. Fix mínimo que haga pasar el test.
+4. Refactor opcional, solo si lo cubre el test.
+
+**Cuando se hace investigación técnica:**
+1. Delega al subagente `researcher` en contexto aislado.
+2. Recibe resumen ejecutivo, no transcripción.
+3. Si la decisión afecta arquitectura → ADR en `.claude/data/adrs/`.
+
+**Cuando se va a hacer release:**
+1. Delega a `release-manager`.
+2. HITL obligatorio antes del `deploy production`.
+
+---
+
+## 6. Definiciones de éxito
+
+Una tarea está **bien hecha** cuando:
+- [ ] Pasa los tests asociados.
+- [ ] Pasa lint y type-check.
+- [ ] Tiene cobertura razonable de los happy + error paths.
+- [ ] Documenta su porqué si no es obvio.
+- [ ] Reverte fácilmente si algo sale mal.
+- [ ] No deja TODO/FIXME colgando.
+- [ ] La revisión humana (o de `reviewer`) la aprueba.
+
+---
+
+## Notas de mantenimiento
+
+- Esta constitución se revisa **cada trimestre** o cuando una regla deja de aplicar.
+- Los cambios se proponen vía PR con un ADR adjunto explicando el porqué.
+- La memoria evolutiva (`MEMORY.md`) puede sugerir cambios, pero la promoción a regla la decide el humano.

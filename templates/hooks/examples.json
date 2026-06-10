@@ -1,0 +1,104 @@
+{
+  "_comment": "Colección de hooks listos para adaptar. Copia el bloque que aplique y ajusta a tu proyecto. Cada hook puede vivir en su propio archivo (pre-tool-use.json, post-tool-use.json, etc.) o consolidarse en uno solo si tu runtime lo soporta.",
+
+  "pre_tool_use_bash_sanitization": {
+    "name": "block-dangerous-bash",
+    "trigger": "PreToolUse",
+    "match": {
+      "tool": "bash"
+    },
+    "patterns_to_block": [
+      "\\$\\(",
+      "`[^`]*`",
+      "rm\\s+-rf\\s+/",
+      ">\\s*/etc/",
+      ">\\s*/usr/",
+      "curl\\s+[^|]*\\|\\s*(sh|bash)",
+      "wget\\s+[^|]*\\|\\s*(sh|bash)"
+    ],
+    "on_block": {
+      "message_to_model": "El comando contiene un patrón inseguro (shell expansion, ruta protegida, o instalación remota sin verificar). Reformula sin usar $() ni backticks. Si necesitas escribir en /etc o /usr, o ejecutar un instalador remoto, escala al humano explicando el por qué."
+    }
+  },
+
+  "pre_tool_use_block_main_branch_writes": {
+    "name": "block-main-branch-writes",
+    "trigger": "PreToolUse",
+    "match": {
+      "tool": "bash",
+      "command_contains": ["git push", "git commit"]
+    },
+    "conditions": [
+      {
+        "check": "current_branch_is",
+        "value": "main",
+        "action": "block"
+      }
+    ],
+    "on_block": {
+      "message_to_model": "Estás en la rama main. Las reglas del proyecto (CLAUDE.md) prohíben commitear o pushear directamente. Crea una rama feat/<descripcion> y abre un PR."
+    }
+  },
+
+  "pre_tool_use_require_human_for_deploy": {
+    "name": "require-human-for-deploy",
+    "trigger": "PreToolUse",
+    "match": {
+      "tool": "bash",
+      "command_contains": ["deploy", "vercel --prod", "fly deploy", "kubectl apply"]
+    },
+    "on_match": {
+      "action": "require_human_approval",
+      "message_to_human": "Vas a desplegar a producción. Confirma para continuar."
+    }
+  },
+
+  "post_tool_use_audit_writes": {
+    "name": "audit-file-writes",
+    "trigger": "PostToolUse",
+    "match": {
+      "tool": ["write", "edit"]
+    },
+    "action": {
+      "log_to": ".claude/data/audit.log",
+      "include_fields": ["timestamp", "tool", "path", "user", "session_id"]
+    }
+  },
+
+  "session_start_load_context": {
+    "name": "session-start-context",
+    "trigger": "SessionStart",
+    "action": {
+      "inject_into_system_prompt": [
+        "Branch actual: ${git_current_branch}",
+        "Último commit: ${git_last_commit_message}",
+        "Hora: ${current_time_iso}"
+      ]
+    }
+  },
+
+  "session_end_write_notes": {
+    "name": "session-end-write-notes",
+    "trigger": "SessionEnd",
+    "action": {
+      "type": "supervisor_writes_notes",
+      "destination": ".claude/sessions/${session_timestamp}/notes.md",
+      "sections": ["lo que se hizo", "lo que falló", "abierto para próxima vez"]
+    }
+  },
+
+  "user_prompt_submit_pii_filter": {
+    "name": "filter-pii-from-prompts",
+    "trigger": "UserPromptSubmit",
+    "patterns_to_redact": [
+      "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b",
+      "\\b(?:\\d[ -]*?){13,16}\\b"
+    ],
+    "action": {
+      "type": "redact",
+      "replacement": "[REDACTED-PII]",
+      "log_to": ".claude/data/pii-redactions.log"
+    }
+  }
+}

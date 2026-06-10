@@ -1,0 +1,91 @@
+# <NOMBRE DEL PROYECTO> — Memoria Evolutiva
+
+> Este archivo se rellena con **Claude Dreaming**: un proceso en segundo plano que revisa hasta 100 sesiones recientes y consolida los patrones recurrentes.
+>
+> No edites este archivo a mano (salvo el seed inicial). Si quieres promover algo de aquí a regla del proyecto, **muévelo a `CLAUDE.md`** con un PR.
+
+**Última actualización:** <YYYY-MM-DD>
+**Versión:** 0.1.0 (seed)
+
+---
+
+## Preferencias del usuario
+
+> Cómo le gusta a quien lidera el proyecto que se haga el trabajo. Esto debería revelarse vía Dreaming, no inventarse.
+
+- _<vacío en el seed — se rellenará con sesiones>_
+
+**Ejemplos del tipo de cosa que vive aquí:**
+- "Sebas prefiere TypeScript estricto y desconfía de `any`."
+- "Sebas comunica corto y directo, sin preámbulos. Saltar a la conclusión."
+- "Cuando se piden estimaciones, dar rangos (`2-4h`) en vez de números puntuales."
+
+---
+
+## Patrones técnicos que han funcionado
+
+> Decisiones técnicas que se tomaron, funcionaron, y vale recordar para no re-debatir.
+
+- _<vacío en el seed>_
+
+**Ejemplos:**
+- "Usar Server Actions con Zod para mutaciones — resultó más simple que API routes." (sesión 2026-04-15)
+- "Drizzle migrations con `--check` antes de aplicar — pillado un schema drift en sesión 2026-04-22."
+
+---
+
+## Anti-patrones aprendidos
+
+> Errores que el proyecto ya cometió y cuyo coste ya está pagado. No volver a hacer.
+
+- _<vacío en el seed>_
+
+**Ejemplos:**
+- "No mezclar Server Components y Client Components en el mismo árbol de form sin `use client` marker — debug doloroso."
+- "No usar `localStorage` para state crítico — perdimos datos al refrescar."
+
+---
+
+## Vocabulario del dominio
+
+> Términos del proyecto y qué significan, para que cualquier subagente nuevo no tenga que adivinar.
+
+- **<término 1>**: <definición corta>
+- **<término 2>**: <definición corta>
+
+---
+
+## Stakeholders y contexto humano
+
+> Quién pide qué, qué le importa a cada uno. No para vigilar — para entender mejor el por qué de las decisiones.
+
+- _<vacío en el seed>_
+
+**Ejemplos:**
+- "Marta (Product) prioriza UX sobre velocidad. Si hay tradeoff, ir hacia UX."
+- "Cliente Acme exige logs auditables — no eliminar entradas de log sin razón documentada."
+
+---
+
+## Sesiones destacadas
+
+> Punteros a sesiones específicas donde se aprendió algo importante. Las notas crudas viven en `.claude/sessions/<id>/notes.md`.
+
+- _<vacío en el seed>_
+
+**Formato cuando se rellene:**
+- `2026-04-15` — Diseño del módulo de auth. Decidimos Lucia sobre Auth.js. Ver ADR-003.
+- `2026-05-02` — Refactor del módulo de pagos. Aprendimos a no acoplar billing y subscription. Ver `notes.md`.
+
+---
+
+## Notas para el próximo Dreaming
+
+> Cosas que el sistema debería revisar en su próxima pasada. El usuario puede dejar pistas aquí.
+
+- _<vacío en el seed>_
+
+---
+
+> **Cómo se rellena este archivo:** ver `references/claude-dreaming.md`.
+> **Cómo promover algo a `CLAUDE.md`:** crear PR con `[memory→constitution]` en el título.
